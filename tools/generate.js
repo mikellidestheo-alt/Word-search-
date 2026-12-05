@@ -28,7 +28,7 @@ const ALPHA = { en: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', el: 'ΑΒΓΔΕΖΗΘΙΚΛΜ�
 const E = [0, 1], S = [1, 0], SE = [1, 1], NE = [-1, 1], W_ = [0, -1], N = [-1, 0], NW = [-1, -1], SW = [1, -1];
 const ALL_DIRS = [E, S, SE, NE, W_, N, NW, SW];
 
-// Round 3 has only hard and very hard puzzles: 2 hard + 2 very hard per theme.
+// Round 4 has only hard and very hard puzzles: 2 hard + 2 very hard per theme.
 // Greek is the player's first language, so its puzzles are bigger and have more words.
 //   size: grid width/height       words: words to find      dirs: allowed directions
 //   decoys: partial "near-miss" copies of words hidden in the grid
