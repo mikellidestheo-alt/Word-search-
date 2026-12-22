@@ -100,3 +100,46 @@ h1 .level { font-size: .9rem; font-weight: 600; color: #2f6fed; border: 1px soli
 .pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: min(100%, 450px); margin-top: 12px; }
 .pad button { padding: 12px 0; border: 1px solid #ccc; background: #fff; border-radius: 6px; font-size: 1.1rem; }
 .pad button:hover { border-color: #2f6fed; }
+
+/* "How to play Sudoku" lesson: large text, one idea per screen */
+.learn-card {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 12px; padding: 16px;
+  border: 2px solid #2f6fed; border-radius: 10px; background: #f2f6ff;
+}
+.learn-card:hover { background: #e6eeff; }
+.learn-card .icon { font-size: 2rem; }
+.learn-card .title { display: block; font-weight: 700; font-size: 1.15rem; }
+.learn-card .meta { display: block; color: #555; margin-top: 2px; }
+.lx-link { color: #2f6fed; text-decoration: underline; }
+.lesson { max-width: 560px; font-size: 1.15rem; line-height: 1.5; }
+.lesson h1 { font-size: 1.7rem; margin: 12px 0 8px; }
+.lesson p { margin: 0 0 12px; }
+.lesson .lx-step { color: #555; font-weight: 600; font-size: 1rem; margin: 4px 0 6px; }
+.lx-bar { height: 6px; border-radius: 3px; background: #e3e3e3; overflow: hidden; }
+.lx-bar span { display: block; height: 100%; background: #2f6fed; }
+.sd-wrap { position: relative; width: min(100%, 450px); }
+.lx-grid .sd-cell { padding: 0; margin: 0; border-top: 0; border-left: 0; border-radius: 0; background: #fff; font-family: inherit; min-width: 0; }
+.lx-grid.still .sd-cell { cursor: default; }
+.lx-grid .sd-cell.peer { background: #e6eeff; }
+.lx-grid .sd-cell.selected { background: #8fb4ff; }
+.lx-grid .sd-cell.error { background: #fbd0cb; color: #b3261e; }
+.lx-grid .sd-cell.right { background: #d5f0e0; color: #1c6a40; font-weight: 700; }
+.lx-grid .sd-cell.mine { color: #2f6fed; }
+/* Outline around the bottom-middle box in step 6. */
+.lx-frame { position: absolute; left: 33.333%; top: 66.667%; width: 33.334%; height: 33.333%; border: 4px solid #2f6fed; pointer-events: none; }
+.lesson .lx-msg { margin: 12px 0; font-weight: 600; min-height: 3em; }
+.lx-msg.ok { color: #1c6a40; }
+.lx-msg.no { color: #b3261e; }
+.lx-pad { margin-top: 0; }
+.lx-pad button { font-size: 1.3rem; }
+.lx-pad button.hint { font-size: .95rem; padding: 0; }
+.lx-nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+.lx-nav .btn { padding: 12px 20px; font-size: 1.1rem; }
+.lx-list { list-style: none; padding: 0; margin: 0 0 16px; }
+.lx-list li { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+.lx-list .k { flex: 0 0 96px; display: flex; justify-content: center; }
+.lx-key { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 46px; border: 1px solid #999; border-radius: 6px; font-size: 1.3rem; text-align: center; line-height: 1.15; }
+.lx-key.sel { background: #bcd2ff; border-radius: 0; }
+.lx-key.err { background: #fdecea; color: #d93025; border-radius: 0; }
+.lx-key.wide { font-size: .95rem; padding: 0 8px; }
+.lx-tips li { margin-bottom: 8px; }

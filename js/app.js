@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const DATA = window.APP_DATA;
+  const SudokuLesson = window.SudokuLesson;
   const app = document.getElementById('app');
 
   const T = {
@@ -14,6 +15,7 @@
       categories: 'Word search categories',
       sudoku: 'Sudoku',
       sudokuIntro: '100 puzzles in four levels.',
+      learnMeta: 'New to Sudoku? Start here: a short lesson in simple steps.',
       puzzles: (d, n) => `${d} of ${n} solved`,
       puzzle: 'Puzzle', home: 'Home', wordSearch: 'Word search',
       levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' },
@@ -40,6 +42,7 @@
       categories: 'Κατηγορίες κρυπτόλεξων',
       sudoku: 'Sudoku',
       sudokuIntro: '100 γρίφοι σε τέσσερα επίπεδα.',
+      learnMeta: 'Πρώτη φορά; Ξεκινήστε από εδώ: ένα σύντομο μάθημα με απλά βήματα.',
       puzzles: (d, n) => `${d} από ${n} λυμένα`,
       puzzle: 'Γρίφος', home: 'Αρχική', wordSearch: 'Κρυπτόλεξο',
       levels: { easy: 'Εύκολο', medium: 'Μέτριο', hard: 'Δύσκολο', expert: 'Πολύ δύσκολο' },
@@ -132,6 +135,8 @@
       <div class="cards">${cards}</div>
       <h2>${t().sudoku}</h2>
       <p class="sub">${t().sudokuIntro}</p>
+      <a class="learn-card" href="#/learn/1"><span class="icon">📖</span><span>
+        <span class="title">${SudokuLesson.title(lang)}</span><span class="meta">${t().learnMeta}</span></span></a>
       <div class="cards">${levels}</div>`;
     app.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.pick)));
   }
@@ -310,12 +315,24 @@
     paintFound();
   }
 
+  const learnLink = () => `<a class="lx-link" href="#/learn/1">${SudokuLesson.title(lang)}</a>`;
+
+  function learnPage(step) {
+    const easy = DATA.sudoku.filter((s) => s.level === 'easy');
+    const first = easy.findIndex((s) => !done['sd-' + s.id]) + 1;
+    SudokuLesson.render(app, {
+      lang, step,
+      crumbs: crumbs([[t().home, '#/'], [SudokuLesson.title(lang)]]),
+      playHref: first ? '#/sudoku/easy/' + first : '#/sudoku/easy',
+    });
+  }
+
   function sudokuLevelPage(level) {
     if (!t().levels[level]) return homePage();
     const tiles = DATA.sudoku.filter((s) => s.level === level).map((s, i) =>
       `<a class="tile${done['sd-' + s.id] ? ' done' : ''}" href="#/sudoku/${level}/${i + 1}">${i + 1}</a>`).join('');
     app.innerHTML = crumbs([[t().home, '#/'], [`${t().sudoku} · ${t().levels[level]}`]]) +
-      `<h1>🔢 ${t().sudoku} — ${t().levels[level]}</h1><p class="sub">${t().sdHelp}</p><div class="tiles">${tiles}</div>`;
+      `<h1>🔢 ${t().sudoku} — ${t().levels[level]}</h1><p class="sub">${t().sdHelp} ${learnLink()}</p><div class="tiles">${tiles}</div>`;
   }
 
   function sudokuPage(level, n) {
@@ -337,7 +354,7 @@
     }
     app.innerHTML = crumbs([[t().home, '#/'], [`${t().sudoku} · ${t().levels[level]}`, '#/sudoku/' + level], [`${t().puzzle} ${n}`]]) + `
       <h1>🔢 ${t().sudoku} — ${t().levels[level]} ${n}</h1>
-      <p class="sub">${t().sdHelp}</p>
+      <p class="sub">${t().sdHelp} ${learnLink()}</p>
       <div class="sd-grid" id="sd">${cells.join('')}</div>
       <div class="pad" id="pad">
         ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button type="button" data-d="${d}">${d}</button>`).join('')}
@@ -433,6 +450,7 @@
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (parts[0] === 'ws' && parts[1] && parts[2]) wordSearchPage(parts[1], +parts[2]);
     else if (parts[0] === 'ws' && parts[1]) categoryPage(parts[1]);
+    else if (parts[0] === 'learn') learnPage(+parts[1] || 1);
     else if (parts[0] === 'sudoku' && parts[1] && parts[2]) sudokuPage(parts[1], +parts[2]);
     else if (parts[0] === 'sudoku' && parts[1]) sudokuLevelPage(parts[1]);
     else homePage();
