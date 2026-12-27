@@ -7,6 +7,7 @@
   const T = {
     en: {
       brand: 'Word Search & Sudoku',
+      about: 'About this game',
       welcome: 'Welcome!',
       intro: (n) => `Choose a language, pick a category and start playing. ${n} hard word searches in each language and 100 sudoku puzzles.`,
       chooseLang: 'Choose your version',
@@ -34,6 +35,7 @@
     },
     el: {
       brand: 'Κρυπτόλεξα & Sudoku',
+      about: 'Σχετικά με το παιχνίδι',
       welcome: 'Καλώς ήρθατε!',
       intro: (n) => `Διαλέξτε γλώσσα, μια κατηγορία και ξεκινήστε. ${n} δύσκολα κρυπτόλεξα σε κάθε γλώσσα και 100 sudoku.`,
       chooseLang: 'Διαλέξτε έκδοση',
@@ -137,7 +139,8 @@
       <p class="sub">${t().sudokuIntro}</p>
       <a class="learn-card" href="#/learn/1"><span class="icon">📖</span><span>
         <span class="title">${SudokuLesson.title(lang)}</span><span class="meta">${t().learnMeta}</span></span></a>
-      <div class="cards">${levels}</div>`;
+      <div class="cards">${levels}</div>
+      <p class="sub"><a href="https://historygamesroom.com/games/word-search-and-sudoku" style="color:inherit;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:11px 6px">${t().about}</a></p>`;
     app.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.pick)));
   }
 
